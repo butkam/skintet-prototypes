@@ -2971,6 +2971,12 @@ body:has(.admin-result) .menu::before {
   line-height: 20px;
   color: #6b6b6b;
 }
+/* when the line doesn't fit, it breaks after the colon: each half is an inline block, so the second one drops to
+   its own line whole (and still wraps inside itself on a very narrow screen); when it fits, it stays one line */
+.main-wrapper .shelf-line__part {
+  display: inline-block;
+  vertical-align: top;
+}
 .main-wrapper .shelf-line b {
   font-family: NibProBold;
   font-weight: normal;
