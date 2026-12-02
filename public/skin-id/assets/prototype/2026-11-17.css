@@ -2953,64 +2953,6 @@ body:has(.admin-result) .menu::before {
   }
 }
 
-/* 21.11 feedback: «Підсумок полички» quieter — just information, not a block of its own: one line of text,
-   «15 засобів з полички: 4 у схемі · 5 додатково · 4 відкласти · 2 не розпізнали», Sailec 14/20 grey, the numbers
-   the text's size in NibProBold, black (Sailec has no bold here). No card, no glow, no badge; the heading for
-   screen readers only. 32px over and under it (24px on phones); it wraps there as text does */
-.main-wrapper .shelf-band {
-  margin: 32px 0;
-  padding: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-}
-.main-wrapper .shelf-line {
-  margin: 0;
-  font-family: Sailec;
-  font-size: 14px;
-  line-height: 20px;
-  color: #6b6b6b;
-}
-/* when the line doesn't fit, it breaks after the colon: each half is an inline block, so the second one drops to
-   its own line whole (and still wraps inside itself on a very narrow screen); when it fits, it stays one line */
-.main-wrapper .shelf-line__part {
-  display: inline-block;
-  vertical-align: top;
-}
-.main-wrapper .shelf-line b {
-  font-family: NibProBold;
-  font-weight: normal;
-  color: #1b1b1b;
-}
-@media (max-width: 767px) {
-  .main-wrapper .shelf-band {
-    margin: 24px 0;
-  }
-}
-
-/* the line centred on the empty state's band («Розбір ще триває», prototype.css .shelf-pending): a soft grey fill
-   and thin rules above and below, strongest in the middle and fading out to the left and right; the band runs
-   40px past the column (20px up to 1024px), 16px over and under the text */
-.main-wrapper .shelf-band {
-  --band: 40px;
-  --line: transparent, var(--neutral-300) 50%, transparent;
-  --fill: transparent, color-mix(in oklch, var(--neutral-100) 70%, transparent) 50%, transparent;
-  --neutral-100: oklch(94.01% 0 0);
-  --neutral-300: oklch(88.53% 0 0);
-  margin-inline: calc(-1 * var(--band));
-  padding: 16px var(--band);
-  background:
-    linear-gradient(to right, var(--line)) top / 100% 1px no-repeat,
-    linear-gradient(to right, var(--line)) bottom / 100% 1px no-repeat,
-    linear-gradient(to right, var(--fill));
-  text-align: center;
-}
-@media (max-width: 1024px) {
-  .main-wrapper .shelf-band {
-    --band: 20px;
-  }
-}
-
 /* 21.11 feedback: every step's «Купити» and price on one vertical, discounted or not — the price a fixed 88px
    column on the right on every screen, as wide as the discounted one (the new price over the struck-through old
    one and −15%); every price starts 16px after its button, a price without a discount too. On phones the buttons so
@@ -3026,4 +2968,110 @@ body:has(.admin-result) .menu::before {
   .main-wrapper .rstep__buy .rstep__deal {
     margin-left: auto;
   }
+}
+
+/* 02.12: «додаткових продуктів» is too long for one line in a narrow column and ran out of the card — the labels
+   may wrap again (between words only; «не розпізнали» is held together by a no-break space), the columns may
+   shrink below their label's width */
+.main-wrapper .shelf-band .shelf-stats__item {
+  min-width: 0;
+}
+.main-wrapper .shelf-band .shelf-stats dt {
+  white-space: normal;
+}
+/* 02.12: the numbers smaller — 18/22 (were 28/32), 16/20 on phones (were 20/24) */
+.main-wrapper .shelf-band .shelf-stats dd {
+  font-size: 18px;
+  line-height: 22px;
+}
+@media (max-width: 767px) {
+  .main-wrapper .shelf-band .shelf-stats dd {
+    font-size: 16px;
+    line-height: 20px;
+  }
+}
+/* 02.12: «Підсумок полички» in a smaller type — 12px (11px on phones) — the pill keeping its size: the same
+   line height, the sides padded out by what the text gave up */
+.main-wrapper .shelf-band .shelf-band__title {
+  font-size: 12px;
+  padding-inline: 22px;
+}
+@media (max-width: 767px) {
+  .main-wrapper .shelf-band .shelf-band__title {
+    font-size: 11px;
+    padding-inline: 17px;
+  }
+}
+/* 02.12: the card's gradient doesn't reach its bottom — it melts into the page's white from the top, all white by
+   70% of its height, a white wash laid over the same layers */
+.main-wrapper .shelf-band {
+  background:
+    linear-gradient(to bottom, rgb(255 255 255 / 0) 0%, #fff 70%),
+    radial-gradient(ellipse 55% 120% at 70% 60%, rgb(150 152 145 / 0.12), rgb(150 152 145 / 0) 72%),
+    linear-gradient(135deg,
+      color-mix(in srgb, #dbdbd9 25%, #fff) 0%,
+      color-mix(in srgb, #bebfbb 25%, #fff) 30%,
+      color-mix(in srgb, #a6a7a2 25%, #fff) 50%,
+      color-mix(in srgb, #a0a19c 25%, #fff) 70%,
+      color-mix(in srgb, #b0b0ac 25%, #fff) 88%,
+      color-mix(in srgb, #c3c2bf 25%, #fff) 100%);
+}
+
+/* 02.12 feedback: between morning and evening no hairline and no big «Вечір» heading — one zigzag row with
+   «Вечір» and the moon in the middle, small (Sailec 14/20 grey, a 16px moon, 6px apart), the zigzag of the
+   shelf's rows (#d6d6d6, 12px tiles) running out to both sides 12px from the label. The morning's last step
+   40px over it, the evening's first step 32px under it (24px on phones) */
+.main-wrapper .care-tabs .care-section:not(:last-child) .care-list > .rstep:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.main-wrapper .care-tabs .care-section + .care-section .care-part {
+  gap: 6px;
+  font-family: Sailec;
+  font-size: 14px;
+  line-height: 20px;
+  color: #6b6b6b;
+}
+.main-wrapper .care-tabs .care-section + .care-section .care-part svg {
+  width: 16px;
+  height: 16px;
+}
+.main-wrapper .care-tabs .care-section + .care-section .care-part::before,
+.main-wrapper .care-tabs .care-section + .care-section .care-part::after {
+  content: "";
+  display: block;
+  flex: 1 1 0;
+  height: 4px;
+  margin: 0;
+  border: 0;
+  position: static; /* not the old heading's absolute band */
+  inset: auto;
+  z-index: auto;
+  border-radius: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='4' viewBox='0 0 12 4'%3E%3Cpath d='M-6 .5 0 3.5 6 .5 12 3.5 18 .5' fill='none' stroke='%23d6d6d6' stroke-width='1'/%3E%3C/svg%3E") repeat-x left center / 12px 4px;
+}
+.main-wrapper .care-tabs .care-section + .care-section .care-part::before {
+  margin-right: 6px; /* 12px from the moon with the 6px gap */
+}
+.main-wrapper .care-tabs .care-section + .care-section .care-part::after {
+  margin-left: 6px;
+  background-position: right center;
+}
+@media (max-width: 767px) {
+  .main-wrapper .care-tabs .care-section + .care-section .care-part {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .main-wrapper .care-tabs .care-section + .care-section .care-part svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+/* 02.12: the same air over and under the evening's zigzag — 40px each side, on phones too */
+.main-wrapper .care-tabs .care-section:not(:last-child) .care-list > .rstep:last-child {
+  margin-bottom: 40px;
+}
+.main-wrapper .care-tabs .care-section + .care-section .care-part,
+.main-wrapper .care-tabs .care-section + .care-section .care-part:is(*) {
+  margin-bottom: 40px;
 }
