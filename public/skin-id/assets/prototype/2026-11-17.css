@@ -3075,3 +3075,51 @@ body:has(.admin-result) .menu::before {
 .main-wrapper .care-tabs .care-section + .care-section .care-part:is(*) {
   margin-bottom: 40px;
 }
+/* 02.12: the total moves into the badge, «15 засобів з твоєї полички» in place of «Підсумок полички» — the
+   number NibProBold in black at the badge's size; the card keeps the four buckets, in equal columns (on phones
+   two by two: no full-width first cell any more) */
+.main-wrapper .shelf-band .shelf-band__title b {
+  font-family: NibProBold;
+  font-weight: normal;
+  color: #1b1b1b;
+}
+@media (max-width: 767px) {
+  .main-wrapper .shelf-band .shelf-stats__item:first-child {
+    grid-column: auto;
+  }
+}
+/* 02.12: the whole badge in the number's face — «15 засобів з твоєї полички» all NibProBold in black, at the
+   badge's size (12px, 11px on phones) */
+.main-wrapper .shelf-band .shelf-band__title {
+  font-family: NibProBold;
+  font-weight: normal;
+  color: #1b1b1b;
+}
+/* the badge's words lighter, in the brand italic (NibProSemiBoldItalic); the number stays NibProBold */
+.main-wrapper .shelf-band .shelf-band__title {
+  font-family: NibProSemiBoldItalic;
+}
+/* the badge a little bigger overall: 14/20 (13/18 on phones), 6px over and under, 24px sides (18px) */
+.main-wrapper .shelf-band .shelf-band__title {
+  padding: 6px 24px;
+  font-size: 14px;
+  line-height: 20px;
+}
+@media (max-width: 767px) {
+  .main-wrapper .shelf-band .shelf-band__title {
+    padding: 5px 18px;
+    font-size: 13px;
+    line-height: 18px;
+  }
+}
+/* the badge's number bigger than its words, as big as the card's figures: 18px (16px on phones), on the words'
+   baseline; the pill's height unchanged */
+.main-wrapper .shelf-band .shelf-band__title b {
+  font-size: 18px;
+  line-height: 0;
+}
+@media (max-width: 767px) {
+  .main-wrapper .shelf-band .shelf-band__title b {
+    font-size: 16px;
+  }
+}
