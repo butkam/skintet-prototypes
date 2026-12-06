@@ -368,7 +368,10 @@
   /* the shadows at their desktop size, on the slot line: scaled up their blur ran below the (shorter) plate */
   .acc-cert__shadow::before { top: calc(82 * var(--u) - 11px); height: 22px; filter: blur(10px); }
   .acc-cert__shadow::after { top: calc(82 * var(--u) - 3px); height: 6px; filter: blur(3px); }
-  .acc-cert__data { padding-left: 0; }
+  /* the body 20px under the badge: the pocket's bottom (the plate over the certificate's hidden part) runs under the text;
+     the text paints above the plate (which is canvas-coloured), the certificate stays hidden under it */
+  .acc-cert__pocket { margin-bottom: calc(-18 * var(--u) + 4px); }
+  .acc-cert__data { padding-left: 0; position: relative; z-index: 1; }
   /* «залишилось N днів» on its own line under the date */
   .acc-table div { flex-wrap: wrap; row-gap: 0; }
   .acc-table dd + dd { flex-basis: 100%; padding-left: 104px; }
@@ -377,4 +380,7 @@
   .acc-code { font-size: 18px; line-height: 24px; }
   .acc-stub { width: 96px; }
   .acc-empty { padding: 40px 20px; }
+  /* buttons sized for a finger: 44px (the touch-target minimum), the primary one 48; the text stays 14px so «Скопіювати» and «Завантажити PDF» keep to one row */
+  .acc-btn { height: 44px; }
+  .acc-btn--primary { height: 48px; }
 }
