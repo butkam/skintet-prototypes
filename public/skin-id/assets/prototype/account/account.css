@@ -359,6 +359,10 @@
 }
 @media (max-width: 599px) {
   .acc-cert { flex-direction: column; gap: 20px; }
+  /* one rhythm: 48px either side of a zigzag between certificates and of the «Промокоди» heading */
+  .acc-zigzag { margin: 48px 0; }
+  .acc-section + .acc-section { margin-top: 48px; }
+  .acc-heading { margin-bottom: 48px; }
   /* the certificate as wide as the content (the screen minus the 16px sides): 160 units = 100vw − 32px.
      The pocket is 8 units wider each side, so it hangs out by that; the slot's plate runs edge to edge */
   /* the plate only as tall as the hidden bottom of the certificate + 8px (scaled up it would leave a big white gap) */
