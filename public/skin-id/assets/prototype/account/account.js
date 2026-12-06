@@ -1,0 +1,72 @@
+/* Prototype: «Промокоди і сертифікати» (account-promo.html).
+   - ?state=no-certs | no-promo | empty — the empty states (Figma 1001:5778), put on .acc as data-state
+   - «Скопіювати»: the code goes to the clipboard, the control says «Скопійовано» for 2 s (Figma stub 993:5759) */
+(function () {
+  'use strict';
+  var root = document.querySelector('.acc');
+  if (!root) return;
+
+  var state = new URLSearchParams(location.search).get('state');
+  if (state === 'no-certs' || state === 'no-promo' || state === 'empty') root.dataset.state = state;
+
+  // the current menu pill in view on phones (the row scrolls sideways)
+  var current = root.querySelector('.acc-nav [aria-current="page"]');
+  if (current && window.matchMedia('(max-width: 899px)').matches) {
+    current.scrollIntoView({ block: 'nearest', inline: 'center' });
+    window.scrollTo(0, 0);
+  }
+
+  // punched holes: each one a little off its spot (up to ±3 pocket units), different on every load — a punch by hand
+  function jitter() { return (Math.random() * 6 - 3).toFixed(1); }
+  root.querySelectorAll('.acc-punch').forEach(function (el) {
+    var cs = getComputedStyle(el);
+    ['--h1x', '--h1y', '--h2x', '--h2y'].forEach(function (v) {
+      el.style.setProperty(v, (parseFloat(cs.getPropertyValue(v)) + Number(jitter())).toFixed(1));
+    });
+  });
+
+  var live = document.createElement('div');
+  live.className = 'visually-hidden';
+  live.setAttribute('aria-live', 'polite');
+  live.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+  root.appendChild(live);
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(function () { return legacy(text); });
+    return legacy(text);
+  }
+  function legacy(text) {
+    return new Promise(function (resolve) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) { /* nothing to do in a prototype */ }
+      ta.remove();
+      resolve();
+    });
+  }
+
+  root.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-copy]');
+    if (btn && !btn.disabled) {
+      var label = btn.querySelector('.acc-copy-label');
+      // the state flips even if the browser refused the clipboard (no permission, an iframe)
+      copyText(btn.dataset.copy).catch(function () {}).then(function () {
+        clearTimeout(btn._t);
+        btn.classList.add('is-copied');
+        if (label) label.textContent = 'Скопійовано';
+        live.textContent = 'Код ' + btn.dataset.copy + ' скопійовано';
+        btn._t = setTimeout(function () {
+          btn.classList.remove('is-copied');
+          if (label) label.textContent = 'Скопіювати';
+        }, 2000);
+      });
+      return;
+    }
+    // no PDF behind the prototype
+    if (e.target.closest('[data-pdf]')) e.preventDefault();
+  });
+})();

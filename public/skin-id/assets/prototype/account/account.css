@@ -1,0 +1,372 @@
+/* Prototype: «Мій кабінет → Промокоди і сертифікати» (account-promo.html).
+   Figma «Checkout» → page Certificate: Desktop 914:5513, empty states 1001:5778, stub 993:5759.
+   Colours are the DS tokens (src/styles/tokens.css), written out here: the page runs on the shop's CSS, not the Vue app's */
+
+.acc {
+  --bg-canvas: oklch(100% 0 0);
+  --bg-surface: oklch(97.02% 0 0);
+  --border-subtle: oklch(94.01% 0 0);
+  --border-default: oklch(92.19% 0 0);
+  --border-strong: oklch(88.53% 0 0);
+  --fg-default: oklch(22.21% 0 0);
+  --fg-muted: oklch(52.78% 0 0);
+  --fg-subtle: oklch(68.3% 0 0);
+  --success-bg: oklch(95.85% 0.0284 148.6);
+  --success-fg: oklch(51% 0.1273 152.48);
+  --warning-bg: oklch(97.05% 0.0288 82.6);
+  --warning-fg: oklch(56.33% 0.1394 54.05);
+  --zigzag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='5' viewBox='0 0 12 5'%3E%3Cpath d='M0 3.56 6 .56l6 3' fill='none' stroke='%23D9D9D9'/%3E%3C/svg%3E");
+
+  display: grid;
+  grid-template-columns: minmax(264px, max-content) minmax(0, 636px) 282px;
+  column-gap: 48px;
+  justify-content: center;
+  align-items: start;
+  max-width: 1390px;
+  margin: 0 auto;
+  padding: 64px 24px 160px;
+  font-family: Sailec, sans-serif;
+  color: var(--fg-default);
+  -webkit-font-smoothing: antialiased;
+}
+.acc *, .acc *::before, .acc *::after { box-sizing: border-box; }
+.acc svg { display: block; flex: none; }
+
+/* ── Menu ─────────────────────────────────────────────── */
+.acc-menu__title {
+  margin: 0 0 80px;
+  padding-left: 12px;
+  font-family: NibProBold, serif;
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 400;
+}
+/* the column runs the page's height, so the menu under the title sticks like the aside (same 96px under the header) */
+.acc-menu { align-self: stretch; }
+.acc-nav { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.acc-nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--fg-default);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .15s ease;
+}
+.acc-nav a[aria-current="page"] { background: var(--bg-surface); }
+@media (hover: hover) and (pointer: fine) { .acc-nav a:hover { background: var(--bg-surface); } }
+.acc-nav em { font-family: NibProSemiBoldItalic, serif; font-style: normal; }
+.acc-nav__exit { margin-top: 22px; padding-top: 12px !important; border-top: 1px solid var(--border-subtle); }
+
+/* ── Main column ──────────────────────────────────────── */
+.acc-main { padding-top: 128px; }
+.acc-section + .acc-section { margin-top: 72px; }
+
+.acc-heading { display: flex; align-items: center; gap: 16px; margin: 0 0 40px; }
+.acc-heading::before, .acc-heading::after, .acc-zigzag {
+  content: "";
+  flex: 1;
+  height: 5px;
+  background: var(--zigzag) repeat-x left center / 12px 5px;
+}
+.acc-heading__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--fg-muted);
+}
+.acc-zigzag { display: block; margin: 40px 0; }
+
+/* Badge (DS Badge, Intent Success / Warning / Default) */
+.acc-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+.acc-badge--success { background: var(--success-bg); color: var(--success-fg); }
+.acc-badge--warning { background: var(--warning-bg); color: var(--warning-fg); }
+.acc-badge--default { background: var(--bg-canvas); border-color: var(--border-default); color: var(--fg-default); }
+
+/* Secondary button 36 (DS Button) */
+.acc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 20px;
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  background: var(--bg-canvas);
+  font: inherit;
+  font-size: 14px;
+  line-height: 16px;
+  color: var(--fg-default);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+.acc-btn--primary { height: 40px; padding: 0 24px; border-color: transparent; background: var(--fg-default); color: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .acc-btn:hover { background: var(--bg-surface); }
+  .acc-btn--primary:hover { background: oklch(32.11% 0 0); }
+}
+.acc-btn:focus-visible, .acc-stub:focus-visible, .acc-nav a:focus-visible {
+  outline: 2px solid var(--fg-default);
+  outline-offset: 2px;
+}
+.acc-btn.is-copied { color: var(--success-fg); }
+.acc-btn .acc-ico-check, .acc-btn.is-copied .acc-ico-copy { display: none; }
+.acc-btn.is-copied .acc-ico-check { display: block; }
+
+/* ── Certificate ──────────────────────────────────────── */
+.acc-cert { display: flex; gap: 20px; }
+/* --u: the pocket's unit — 1px on desktop, larger on phones where the certificate spans the screen (see below) */
+.acc-cert__pocket { --u: 1px; position: relative; flex: none; width: calc(176 * var(--u)); height: calc(108 * var(--u)); }
+/* the pocket in layers (Figma «Кишеня»): shadows under the slot, the certificate, the slot's white plate over its
+   bottom, the badge on the slot line. On hover the certificate slides up out of the pocket and leans right */
+.acc-cert__shadow::before, .acc-cert__shadow::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: #000;
+}
+.acc-cert__shadow::before { left: calc(2 * var(--u)); top: calc(71 * var(--u)); width: calc(172 * var(--u)); height: calc(22 * var(--u)); opacity: .22; filter: blur(calc(10 * var(--u))); }
+.acc-cert__shadow::after { left: calc(10 * var(--u)); top: calc(79 * var(--u)); width: calc(156 * var(--u)); height: calc(6 * var(--u)); opacity: .3; filter: blur(calc(3 * var(--u))); }
+.acc-cert__thumb {
+  position: absolute;
+  left: calc(8 * var(--u));
+  top: 0;
+  width: calc(160 * var(--u));
+  height: calc(100 * var(--u));
+  max-width: none;
+  border-radius: calc(12 * var(--u));
+  transform-origin: 50% 100%;
+  transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+/* Punched holes, like a ticket punch — on the expired and the used certificates, top right.
+   Real holes (a mask on the picture), so whatever is behind shows through; over each an empty ring with an inner
+   shadow along its top edge — the card's thickness, so they read as holes, not white dots (a drop-shadow would darken
+   the whole card, the pictures are semi-transparent). Mask on the img, rings on the wrapper, which is what moves.
+   --h1x/--h1y, --h2x/--h2y — the holes' centres in the wrapper, in pocket units (numbers × --u); account.js nudges
+   them a little on every load */
+.acc-punch { --hole: calc(7 * var(--u)); --h1x: 118; --h1y: 28; --h2x: 140; --h2y: 23; }
+.acc-punch img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-mask:
+    radial-gradient(circle at calc(var(--h1x) * var(--u)) calc(var(--h1y) * var(--u)), transparent var(--hole), #000 calc(var(--hole) + .5px)),
+    radial-gradient(circle at calc(var(--h2x) * var(--u)) calc(var(--h2y) * var(--u)), transparent var(--hole), #000 calc(var(--hole) + .5px));
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle at calc(var(--h1x) * var(--u)) calc(var(--h1y) * var(--u)), transparent var(--hole), #000 calc(var(--hole) + .5px)),
+    radial-gradient(circle at calc(var(--h2x) * var(--u)) calc(var(--h2y) * var(--u)), transparent var(--hole), #000 calc(var(--hole) + .5px));
+  mask-composite: intersect;
+}
+.acc-cert__thumb.acc-punch img { border-radius: calc(12 * var(--u)); }
+.acc-punch::before, .acc-punch::after {
+  content: "";
+  position: absolute;
+  width: calc(var(--hole) * 2);
+  height: calc(var(--hole) * 2);
+  border-radius: 50%;
+  box-shadow: inset 0 1.5px 2px rgba(0, 0, 0, .35), inset 0 0 0 .5px rgba(0, 0, 0, .12);
+  pointer-events: none;
+}
+.acc-punch::before { left: calc(var(--h1x) * var(--u) - var(--hole)); top: calc(var(--h1y) * var(--u) - var(--hole)); }
+.acc-punch::after { left: calc(var(--h2x) * var(--u) - var(--hole)); top: calc(var(--h2y) * var(--u) - var(--hole)); }
+.acc-cert__slot { position: absolute; left: calc(-12 * var(--u)); top: calc(82 * var(--u)); width: calc(200 * var(--u)); height: calc(26 * var(--u)); background: var(--bg-canvas); }
+@media (hover: hover) and (pointer: fine) {
+  .acc-cert:hover .acc-cert__thumb { transform: translateY(calc(-16 * var(--u))) rotate(4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .acc-cert__thumb { transition: none; }
+  .acc-cert:hover .acc-cert__thumb { transform: none; }
+}
+.acc-cert__pocket .acc-badge { position: absolute; left: 50%; top: calc(82 * var(--u) - 12px); transform: translateX(-50%); }
+.acc-cert__data { display: flex; flex-direction: column; gap: 16px; flex: 1; min-width: 0; padding-left: 4px; }
+.acc-code {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: .02em;
+  overflow-wrap: anywhere;
+}
+.acc-cert__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.acc-table { margin: 0; }
+.acc-table div { display: flex; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--border-subtle); font-size: 14px; line-height: 20px; }
+.acc-table dt { flex: none; width: 92px; color: var(--fg-muted); }
+.acc-table dd { margin: 0; }
+.acc-table dd + dd { color: var(--fg-muted); }
+.acc-cert.is-off .acc-code, .acc-cert.is-off .acc-table dd { color: var(--fg-subtle); }
+
+/* ── Promo code: a ticket outline, the right part is one copy button ── */
+.acc-promos { display: flex; flex-direction: column; gap: 16px; }
+.acc-ticket { display: flex; gap: 8px; min-height: 144px; }
+.acc-ticket__base, .acc-stub {
+  position: relative;
+  overflow: hidden;
+  /* the outline as an inset shadow, not a border: overflow clips inside the border, so the notch circle
+     couldn't cover a real border and the straight edge ran through the notch */
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+  border-radius: 16px;
+}
+/* the notch: a circle on the outer edge, half of it cut off by overflow */
+.acc-ticket__base::before, .acc-stub::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background: var(--bg-canvas);
+}
+.acc-ticket__base::before { left: -10px; }
+.acc-stub::before { right: -10px; }
+.acc-ticket__base {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+  padding: 24px 32px;
+}
+.acc-ticket__desc { margin: 8px 0 16px; font-size: 14px; line-height: 20px; color: var(--fg-muted); }
+.acc-ticket__desc .sep { padding: 0 .5em; }
+.acc-stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  width: 184px;
+  padding: 0;
+  background: var(--bg-canvas);
+  font: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--fg-default);
+  cursor: pointer;
+  transition: background-color .15s ease;
+}
+@media (hover: hover) and (pointer: fine) { .acc-stub:not(:disabled):hover { background: var(--bg-surface); } }
+.acc-stub .acc-ico-check, .acc-stub.is-copied .acc-ico-copy { display: none; }
+.acc-stub.is-copied .acc-ico-check { display: block; }
+.acc-stub.is-copied { color: var(--success-fg); }
+.acc-stub:disabled { cursor: default; }
+.acc-stub:disabled > * { opacity: .35; }
+.acc-ticket.is-off .acc-code { color: var(--fg-subtle); }
+
+/* ── Empty state ──────────────────────────────────────── */
+.acc-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 56px 40px;
+  border-radius: 16px;
+  text-align: center;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='16' fill='none' stroke='%23EBEBEB' stroke-width='2' stroke-dasharray='6 6'/%3E%3C/svg%3E");
+}
+.acc-empty__text { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.acc-empty__title { margin: 0; font-family: NibProBold, serif; font-size: 16px; line-height: 20px; font-weight: 400; }
+.acc-empty__body { max-width: 400px; margin: 0; font-size: 14px; line-height: 20px; color: var(--fg-muted); }
+
+/* the states: ?state=no-certs | no-promo | empty (account.js puts it on .acc) */
+.acc-empty, .acc-section--all { display: none; }
+.acc[data-state="no-certs"] .acc-section--certs .acc-list,
+.acc[data-state="no-promo"] .acc-section--promo .acc-list { display: none; }
+.acc[data-state="no-certs"] .acc-section--certs .acc-empty,
+.acc[data-state="no-promo"] .acc-section--promo .acc-empty { display: flex; }
+.acc[data-state="empty"] .acc-section--certs,
+.acc[data-state="empty"] .acc-section--promo { display: none; }
+.acc[data-state="empty"] .acc-section--all { display: block; margin-top: 0; } /* level with the aside: the hidden sections above leave no gap */
+.acc[data-state="empty"] .acc-section--all .acc-empty { display: flex; }
+
+/* ── Aside: how to use ────────────────────────────────── */
+.acc-aside { position: sticky; top: 96px; margin-top: 128px; } /* under the fixed header (65px) */
+.acc-rules {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--bg-canvas);
+  isolation: isolate;
+}
+.acc-rules::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: calc(100% - 480px);
+  top: -480px;
+  width: 960px;
+  height: 960px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #F5E6EC 0%, rgba(248, 240, 243, .9) 50%, rgba(248, 240, 243, 0) 100%);
+}
+.acc-rules h2 { margin: 0; font-family: NibProBold, serif; font-size: 16px; line-height: 20px; font-weight: 400; }
+.acc-rules ul { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.acc-rules li { display: flex; gap: 10px; font-size: 12px; line-height: 16px; }
+
+/* ── Narrower screens ─────────────────────────────────── */
+@media (max-width: 1279px) {
+  .acc { grid-template-columns: minmax(240px, max-content) minmax(0, 636px); column-gap: 40px; }
+  .acc-aside { grid-column: 2; position: static; margin-top: 72px; }
+}
+@media (max-width: 899px) {
+  .acc { display: block; padding: 32px 16px 96px; }
+  .acc-menu__title { margin-bottom: 20px; padding-left: 0; font-size: 28px; line-height: 32px; }
+  /* the menu as a row of pills that scrolls sideways, the current one in view */
+  .acc-nav { position: static; flex-direction: row; gap: 8px; margin: 0 -16px; padding: 0 16px 4px; overflow-x: auto; scrollbar-width: none; }
+  .acc-nav::-webkit-scrollbar { display: none; }
+  .acc-nav a { min-height: 40px; padding: 0 16px 0 12px; border: 1px solid var(--border-subtle); border-radius: 999px; font-size: 14px; gap: 8px; }
+  .acc-nav a svg { width: 20px; height: 20px; }
+  .acc-nav__exit { margin: 0; padding: 0 !important; border: 0; }
+  .acc-nav__exit a { margin: 0; }
+  .acc-main { padding-top: 48px; }
+  .acc-heading { margin-bottom: 32px; }
+  .acc-zigzag { margin: 32px 0; }
+  .acc-aside { margin-top: 56px; }
+}
+@media (max-width: 599px) {
+  .acc-cert { flex-direction: column; gap: 20px; }
+  /* the certificate as wide as the content (the screen minus the 16px sides): 160 units = 100vw − 32px.
+     The pocket is 8 units wider each side, so it hangs out by that; the slot's plate runs edge to edge */
+  /* the plate only as tall as the hidden bottom of the certificate + 8px (scaled up it would leave a big white gap) */
+  .acc-cert__pocket { --u: calc((100vw - 32px) / 160); height: calc(100 * var(--u) + 8px); margin: 0 calc(-8 * var(--u)); }
+  .acc-cert__slot { left: calc(8 * var(--u) - 16px); width: 100vw; height: calc(18 * var(--u) + 8px); }
+  .acc { overflow-x: clip; }
+  .acc-cert__data { padding-left: 0; }
+  /* «залишилось N днів» on its own line under the date */
+  .acc-table div { flex-wrap: wrap; row-gap: 0; }
+  .acc-table dd + dd { flex-basis: 100%; padding-left: 104px; }
+  .acc-ticket { min-height: 0; }
+  .acc-ticket__base { padding: 20px 20px 20px 24px; }
+  .acc-code { font-size: 18px; line-height: 24px; }
+  .acc-stub { width: 96px; }
+  .acc-empty { padding: 40px 20px; }
+}

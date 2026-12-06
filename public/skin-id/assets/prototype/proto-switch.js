@@ -45,10 +45,10 @@
   logo.setAttribute('aria-controls', menu.id);
   logo.setAttribute('aria-expanded', 'false');
 
-  // the page itself without index.html, and only the query that tells prototypes apart (?nav=anchors)
+  // the page itself without index.html, and only the query that tells prototypes apart (?nav=anchors, ?state=empty)
   function key(url) {
     var u = new URL(url, location.href);
-    return u.pathname.replace(/index\.html$/, '') + '|' + (u.searchParams.get('nav') || '');
+    return u.pathname.replace(/index\.html$/, '') + '|' + (u.searchParams.get('nav') || '') + '|' + (u.searchParams.get('state') || '');
   }
   var here = key(location.href);
   var CHECK =

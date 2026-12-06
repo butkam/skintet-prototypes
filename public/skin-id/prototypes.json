@@ -7,5 +7,9 @@
   { "href": "2026-11-17.html", "title": "17 листопада · рутина", "branch": false },
   { "href": "2026-11-17-empty.html", "title": "17 листопада · пустий стан", "branch": true },
   { "href": "2026-11-17-ours.html", "title": "17 листопада · тільки наші", "branch": true },
-  { "href": "2026-11-17-own.html", "title": "17 листопада · тільки з полички", "branch": true }
+  { "href": "2026-11-17-own.html", "title": "17 листопада · тільки з полички", "branch": true },
+  { "href": "account-promo.html", "title": "Кабінет · промокоди і сертифікати", "branch": false },
+  { "href": "account-promo.html?state=no-certs", "title": "Немає сертифікатів", "branch": true },
+  { "href": "account-promo.html?state=no-promo", "title": "Немає промокодів", "branch": true },
+  { "href": "account-promo.html?state=empty", "title": "Нічого немає", "branch": true }
 ]
