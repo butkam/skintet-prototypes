@@ -65,9 +65,10 @@
 
 /* ── Main column ──────────────────────────────────────── */
 .acc-main { padding-top: 128px; }
-.acc-section + .acc-section { margin-top: 72px; }
+/* the same space above and below a section heading */
+.acc-section + .acc-section { margin-top: 56px; }
 
-.acc-heading { display: flex; align-items: center; gap: 16px; margin: 0 0 40px; }
+.acc-heading { display: flex; align-items: center; gap: 16px; margin: 0 0 56px; }
 .acc-heading::before, .acc-heading::after, .acc-zigzag {
   content: "";
   flex: 1;
@@ -300,6 +301,9 @@
 .acc-empty__text { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .acc-empty__title { margin: 0; font-family: NibProBold, serif; font-size: 16px; line-height: 20px; font-weight: 400; }
 .acc-empty__body { max-width: 400px; margin: 0; font-size: 14px; line-height: 20px; color: var(--fg-muted); }
+/* «(tet)» in Nib (set by the site's script) made the line half a pixel taller; at a .5 height the dashed outline
+   (a background picture, drawn at whole pixels) lost its bottom edge */
+.acc-empty__body .skin-brand__tag { line-height: 0; }
 
 /* the states: ?state=no-certs | no-promo | empty (account.js puts it on .acc) */
 .acc-empty, .acc-section--all { display: none; }
@@ -344,6 +348,12 @@
 @media (max-width: 1279px) {
   .acc { grid-template-columns: minmax(240px, max-content) minmax(0, 636px); column-gap: 40px; }
   .acc-aside { grid-column: 2; position: static; margin-top: 72px; }
+  /* the menu down both rows: a short main column (the empty state) left a gap above the aside as tall as the menu */
+  .acc { grid-template-rows: auto 1fr; }
+  .acc-menu { grid-row: 1 / span 2; }
+  .acc-aside { align-self: start; }
+  /* nothing at all: the rules right under the empty block */
+  .acc[data-state="empty"] .acc-aside { margin-top: 40px; }
 }
 @media (max-width: 899px) {
   .acc { display: block; padding: 32px 16px 96px; }
@@ -356,16 +366,15 @@
   .acc-nav__exit { margin: 0; padding: 0 !important; border: 0; }
   .acc-nav__exit a { margin: 0; }
   .acc-main { padding-top: 48px; }
-  .acc-heading { margin-bottom: 32px; }
+  .acc-heading { margin-bottom: 48px; }
+  .acc-section + .acc-section { margin-top: 48px; }
   .acc-zigzag { margin: 32px 0; }
   .acc-aside { margin-top: 56px; }
 }
 @media (max-width: 599px) {
   .acc-cert { flex-direction: column; gap: 20px; }
-  /* one rhythm: 48px either side of a zigzag between certificates and of the «Промокоди» heading */
+  /* 48px either side of a zigzag between certificates, as around the headings */
   .acc-zigzag { margin: 48px 0; }
-  .acc-section + .acc-section { margin-top: 48px; }
-  .acc-heading { margin-bottom: 48px; }
   /* the certificate as wide as the content (the screen minus the 16px sides): 160 units = 100vw − 32px.
      The pocket is 8 units wider each side, so it hangs out by that; the slot's plate runs edge to edge */
   /* the plate only as tall as the hidden bottom of the certificate + 8px (scaled up it would leave a big white gap) */
