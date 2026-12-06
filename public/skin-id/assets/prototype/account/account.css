@@ -209,7 +209,9 @@
   letter-spacing: .02em;
   overflow-wrap: anywhere;
 }
-.acc-cert__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+/* the data column is shifted 4px for the text (optical offset); the pills' outline sits back on the column's edge,
+   so it hangs 4px left of the text, as in Figma (Дії outside «оптичний відступ») */
+.acc-cert__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: -4px; }
 .acc-table { margin: 0; }
 .acc-table div { display: flex; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--border-subtle); font-size: 14px; line-height: 20px; }
 .acc-table dt { flex: none; width: 92px; color: var(--fg-muted); }
