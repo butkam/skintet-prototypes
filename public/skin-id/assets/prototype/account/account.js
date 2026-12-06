@@ -1,6 +1,7 @@
 /* Prototype: «Промокоди і сертифікати» (account-promo.html).
    - ?state=no-certs | no-promo | empty — the empty states (Figma 1001:5778), put on .acc as data-state
-   - «Скопіювати»: the code goes to the clipboard, the control says «Скопійовано» for 2 s (Figma stub 993:5759) */
+   - «Скопіювати»: the code goes to the clipboard, the control says «Скопійовано» for 2 s (Figma stub 993:5759);
+     on a certificate the card also comes out of its pocket for a moment */
 (function () {
   'use strict';
   var root = document.querySelector('.acc');
@@ -59,6 +60,13 @@
         btn.classList.add('is-copied');
         if (label) label.textContent = 'Скопійовано';
         live.textContent = 'Код ' + btn.dataset.copy + ' скопійовано';
+        // a certificate's copy: the card comes out of the pocket and, after a moment, goes back
+        var cert = btn.closest('.acc-cert');
+        if (cert) {
+          clearTimeout(cert._t);
+          cert.classList.add('is-lifted');
+          cert._t = setTimeout(function () { cert.classList.remove('is-lifted'); }, 900);
+        }
         btn._t = setTimeout(function () {
           btn.classList.remove('is-copied');
           if (label) label.textContent = 'Скопіювати';

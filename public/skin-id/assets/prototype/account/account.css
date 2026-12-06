@@ -199,9 +199,12 @@
 @media (hover: hover) and (pointer: fine) {
   .acc-cert:hover .acc-cert__thumb { transform: translateY(calc(-16 * var(--u))) rotate(4deg); }
 }
+/* «Скопіювати»: the certificate comes out as on hover, stays a moment and goes back (account.js puts .is-lifted on for 900ms) —
+   on a phone, with no hover, this is the only time it moves */
+.acc-cert.is-lifted .acc-cert__thumb { transform: translateY(calc(-16 * var(--u))) rotate(4deg); }
 @media (prefers-reduced-motion: reduce) {
   .acc-cert__thumb { transition: none; }
-  .acc-cert:hover .acc-cert__thumb { transform: none; }
+  .acc-cert:hover .acc-cert__thumb, .acc-cert.is-lifted .acc-cert__thumb { transform: none; }
 }
 .acc-cert__pocket .acc-badge { position: absolute; left: 50%; top: calc(82 * var(--u) - 12px); transform: translateX(-50%); }
 .acc-cert__data { display: flex; flex-direction: column; gap: 16px; flex: 1; min-width: 0; padding-left: 4px; }
@@ -385,6 +388,7 @@
   .acc-stub { width: 96px; }
   .acc-empty { padding: 40px 20px; }
   /* buttons sized for a finger: 44px (the touch-target minimum), the primary one 48; the text stays 14px so «Скопіювати» and «Завантажити PDF» keep to one row */
-  .acc-btn { height: 44px; }
-  .acc-btn--primary { height: 48px; }
+  /* sides 16 (not 20): «Скопійовано» is 8px wider than «Скопіювати», and at 20 the PDF button jumped to the next row */
+  .acc-btn { height: 44px; padding: 0 16px; }
+  .acc-btn--primary { height: 48px; padding: 0 24px; }
 }
