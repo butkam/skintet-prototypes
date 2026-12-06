@@ -10,11 +10,30 @@
   var state = new URLSearchParams(location.search).get('state');
   if (state === 'no-certs' || state === 'no-promo' || state === 'empty') root.dataset.state = state;
 
-  // the current menu pill in view on phones (the row scrolls sideways)
+  // the current menu pill in view where the menu is a row of pills (≤1279px; the row scrolls sideways)
   var current = root.querySelector('.acc-nav [aria-current="page"]');
-  if (current && window.matchMedia('(max-width: 899px)').matches) {
-    current.scrollIntoView({ block: 'nearest', inline: 'center' });
-    window.scrollTo(0, 0);
+  if (current && window.matchMedia('(max-width: 1279px)').matches) {
+    // centred in the part of the row clear of the pinned «Вихід» and its fade; if it is wider than that part
+    // (on a phone), its right edge at the fade, so the cut falls at the screen's edge
+    var nav = current.closest('.acc-nav');
+    var exit = nav.querySelector('.acc-nav__exit');
+    var cs = getComputedStyle(nav);
+    var box = nav.getBoundingClientRect();
+    var from = parseFloat(cs.paddingLeft);
+    var exitW = exit && !exit.contains(current) ? exit.offsetWidth : 0;
+    var r = current.getBoundingClientRect();
+    var left = r.left - box.left + nav.scrollLeft;
+    var place = function (fade) {
+      var to = nav.clientWidth - parseFloat(cs.paddingRight) - (exitW ? exitW + fade : 0);
+      nav.scrollLeft = r.width <= to - from ? left - from - (to - from - r.width) / 2 : left + r.width - to;
+    };
+    // the fade is 40px at the row's end and 72px before it (account.css): placed for 40, and if that is not the end, for 72
+    place(40);
+    if (nav.scrollLeft < nav.scrollWidth - nav.clientWidth - 1) place(72);
+    // the row at its end: the fade narrows so it does not cover the last pill (account.css)
+    var atEnd = function () { nav.classList.toggle('is-end', nav.scrollLeft >= nav.scrollWidth - nav.clientWidth - 1); };
+    atEnd();
+    nav.addEventListener('scroll', atEnd, { passive: true });
   }
 
   // punched holes: each one a little off its spot (up to ±3 pocket units), different on every load — a punch by hand

@@ -345,31 +345,39 @@
 .acc-rules li { display: flex; gap: 10px; font-size: 12px; line-height: 16px; }
 
 /* ── Narrower screens ─────────────────────────────────── */
+/* narrower: the rules keep their column beside the list, the menu turns into the phone's row of pills above both */
 @media (max-width: 1279px) {
-  .acc { grid-template-columns: minmax(240px, max-content) minmax(0, 636px); column-gap: 40px; }
-  .acc-aside { grid-column: 2; position: static; margin-top: 72px; }
-  /* the menu down both rows: a short main column (the empty state) left a gap above the aside as tall as the menu */
-  .acc { grid-template-rows: auto 1fr; }
-  .acc-menu { grid-row: 1 / span 2; }
-  .acc-aside { align-self: start; }
-  /* nothing at all: the rules right under the empty block */
-  .acc[data-state="empty"] .acc-aside { margin-top: 40px; }
-}
-@media (max-width: 899px) {
-  .acc { display: block; padding: 32px 16px 96px; }
+  .acc { grid-template-columns: minmax(0, 636px) 282px; column-gap: 40px; padding-top: 32px; }
+  .acc-menu { grid-column: 1 / -1; align-self: auto; }
   .acc-menu__title { margin-bottom: 20px; padding-left: 0; font-size: 28px; line-height: 32px; }
-  /* the menu as a row of pills that scrolls sideways, the current one in view */
-  .acc-nav { position: static; flex-direction: row; gap: 8px; margin: 0 -16px; padding: 0 16px 4px; overflow-x: auto; scrollbar-width: none; }
+  /* the menu as a row of pills that scrolls sideways, the current one in view (account.js) */
+  /* the row scrolls out to the screen's left edge (the margin and padding: half the space beside the centred grid) */
+  .acc-nav { position: static; flex-direction: row; gap: 8px; margin: 0 -24px 0 calc((100% - 100vw) / 2); padding: 0 24px 4px calc((100vw - 100%) / 2); overflow-x: auto; scrollbar-width: none; }
   .acc-nav::-webkit-scrollbar { display: none; }
   .acc-nav a { min-height: 40px; padding: 0 16px 0 12px; border: 1px solid var(--border-subtle); border-radius: 999px; font-size: 14px; gap: 8px; }
   .acc-nav a svg { width: 20px; height: 20px; }
-  .acc-nav__exit { margin: 0; padding: 0 !important; border: 0; }
+  /* «Вихід» stays put at the row's right end; the other pills scroll under it, into a fade, past a thin divider.
+     Its left margin + the row's 8px gap = 40px, so the last pill scrolled to the end stops 40px before it,
+     the divider halfway */
+  .acc-nav__exit { position: sticky; right: 0; z-index: 1; margin: 0 0 0 32px; padding: 0 !important; border: 0; background: var(--bg-canvas); box-shadow: 24px 0 0 var(--bg-canvas); }
+  .acc-nav__exit::before { content: ""; position: absolute; z-index: 1; left: -20px; top: 50%; width: 1px; height: 24px; margin-top: -12px; background: var(--border-default); }
+  /* the fade solid up to just past the divider, so a pill under it is gone by then; 72px wide while the row can scroll
+     on, 40px once it is at its end (then a wide fade would cover the last pill) — account.js puts .is-end on the row */
+  .acc-nav__exit::after { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 72px; background: linear-gradient(to left, var(--bg-canvas) 24px, transparent); pointer-events: none; transition: width .2s ease; }
+  .acc-nav.is-end .acc-nav__exit::after { width: 40px; }
   .acc-nav__exit a { margin: 0; }
   .acc-main { padding-top: 48px; }
+  .acc-aside { margin-top: 48px; } /* level with the first heading, as on desktop */
+}
+@media (max-width: 899px) {
+  .acc { display: block; padding: 32px 16px 96px; }
+  .acc-nav { margin-right: -16px; padding-right: 16px; }
   .acc-heading { margin-bottom: 48px; }
   .acc-section + .acc-section { margin-top: 48px; }
   .acc-zigzag { margin: 32px 0; }
-  .acc-aside { margin-top: 56px; }
+  .acc-aside { position: static; margin-top: 56px; }
+  /* nothing at all: the rules right under the empty block */
+  .acc[data-state="empty"] .acc-aside { margin-top: 40px; }
 }
 @media (max-width: 599px) {
   .acc-cert { flex-direction: column; gap: 20px; }
