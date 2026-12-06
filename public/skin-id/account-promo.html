@@ -62,8 +62,9 @@
   <link rel="stylesheet" href="assets/shop/css/slick-theme.css" type="text/css">
   <!-- Prototype changes on top of the live page -->
   <link rel="stylesheet" href="assets/prototype/prototype.css" type="text/css">
-  <!-- Prototype (account-promo.html): «Мій кабінет → Промокоди і сертифікати» (Figma «Checkout» → Certificate) -->
-  <link rel="stylesheet" href="assets/prototype/account/account.css" type="text/css">
+  <!-- Prototype (account-promo.html): «Мій кабінет → Промокоди і сертифікати» (Figma «Checkout» → Certificate);
+       a fresh copy on every load (window.cmVersion, set below for the catalog menu), Safari held on to an old one -->
+  <script>document.write('<link rel="stylesheet" href="assets/prototype/account/account.css?v=' + Date.now() + '" type="text/css">')</script>
   <!-- Prototype: the new catalog menu, mobile and desktop (Figma «Cat» page), public/skin-id/menu -->
   <!-- A fresh copy on every load: Safari kept running an old catalog-menu.js despite no-cache -->
   <script>
@@ -1987,7 +1988,7 @@
 
 
 
-  <script type="text/javascript" defer src="assets/prototype/account/account.js"></script>
+  <script>document.write('<script defer src="assets/prototype/account/account.js?v=' + Date.now() + '"><\/script>')</script>
 <!-- PWA Service Worker Registration -->
 </body>
 </html>

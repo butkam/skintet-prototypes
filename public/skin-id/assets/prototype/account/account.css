@@ -141,6 +141,9 @@
 .acc-cert__pocket { --u: 1px; position: relative; flex: none; width: calc(176 * var(--u)); height: calc(108 * var(--u)); }
 /* the pocket in layers (Figma «Кишеня»): shadows under the slot, the certificate, the slot's white plate over its
    bottom, the badge on the slot line. On hover the certificate slides up out of the pocket and leans right */
+/* the shadows cut off at the pocket's bottom (= the plate's bottom edge): Safari spreads a blur wider than others,
+   and on iPhone its tail showed as a strip under the plate */
+.acc-cert__shadow { position: absolute; inset: 0; clip-path: inset(-40px -40px 0 -40px); pointer-events: none; }
 .acc-cert__shadow::before, .acc-cert__shadow::after {
   content: "";
   position: absolute;
