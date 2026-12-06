@@ -362,6 +362,9 @@
   .acc-cert__pocket { --u: calc((100vw - 32px) / 160); height: calc(100 * var(--u) + 8px); margin: 0 calc(-8 * var(--u)); }
   .acc-cert__slot { left: calc(8 * var(--u) - 16px); width: 100vw; height: calc(18 * var(--u) + 8px); }
   .acc { overflow-x: clip; }
+  /* the shadows at their desktop size, on the slot line: scaled up their blur ran below the (shorter) plate */
+  .acc-cert__shadow::before { top: calc(82 * var(--u) - 11px); height: 22px; filter: blur(10px); }
+  .acc-cert__shadow::after { top: calc(82 * var(--u) - 3px); height: 6px; filter: blur(3px); }
   .acc-cert__data { padding-left: 0; }
   /* «залишилось N днів» on its own line under the date */
   .acc-table div { flex-wrap: wrap; row-gap: 0; }
