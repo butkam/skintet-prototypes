@@ -11,5 +11,6 @@
   { "href": "account-promo.html", "title": "Кабінет · промокоди і сертифікати", "branch": false },
   { "href": "account-promo.html?state=no-certs", "title": "Немає сертифікатів", "branch": true },
   { "href": "account-promo.html?state=no-promo", "title": "Немає промокодів", "branch": true },
-  { "href": "account-promo.html?state=empty", "title": "Нічого немає", "branch": true }
+  { "href": "account-promo.html?state=empty", "title": "Нічого немає", "branch": true },
+  { "href": "account-promo.html?state=certs-off", "title": "Усі сертифікати неактивні", "branch": true }
 ]

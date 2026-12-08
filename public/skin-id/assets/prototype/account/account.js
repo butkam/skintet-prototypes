@@ -1,5 +1,5 @@
 /* Prototype: «Промокоди і сертифікати» (account-promo.html).
-   - ?state=no-certs | no-promo | empty — the empty states (Figma 1001:5778), put on .acc as data-state
+   - ?state=no-certs | no-promo | empty | certs-off — the empty states and every certificate inactive, put on .acc as data-state
    - «Скопіювати»: the code goes to the clipboard, the control says «Скопійовано» for 2 s (Figma stub 993:5759);
      on a certificate the card also comes out of its pocket for a moment */
 (function () {
@@ -8,7 +8,7 @@
   if (!root) return;
 
   var state = new URLSearchParams(location.search).get('state');
-  if (state === 'no-certs' || state === 'no-promo' || state === 'empty') root.dataset.state = state;
+  if (state === 'no-certs' || state === 'no-promo' || state === 'empty' || state === 'certs-off') root.dataset.state = state;
 
   // the current menu pill in view where the menu is a row of pills (≤1279px; the row scrolls sideways)
   var current = root.querySelector('.acc-nav [aria-current="page"]');

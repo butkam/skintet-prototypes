@@ -1202,10 +1202,9 @@
     <div class="ui container">
 
     <!-- Prototype: «Мій кабінет → Промокоди і сертифікати» (Figma «Checkout» → Certificate, Desktop 914:5513;
-         empty states 1001:5778 — ?state=no-certs | no-promo | empty). Styles: assets/prototype/account/account.css -->
+         empty states 1001:5778 — ?state=no-certs | no-promo | empty | certs-off). Styles: assets/prototype/account/account.css -->
     <div class="acc">
       <nav class="acc-menu" aria-label="Мій кабінет">
-        <h1 class="acc-menu__title">Мій кабінет</h1>
         <ul class="acc-nav">
           <li><a href="2026-11-17.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M22 12C15.0556 12 12 15.0556 12 22C12 15.0556 8.94444 12 2 12C8.94444 12 12 8.94444 12 2C12 8.94444 15.0556 12 22 12Z" stroke="currentColor"/></svg><span>Мій Skin<em>(ID)</em></span></a></li>
           <li><a href="https://skintet.com/account/skin-id/pdf" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M15.5 3.5H5.5V20.5H19.5V7.5L15.5 3.5Z" stroke-linecap="square" stroke="currentColor"/><path d="M15.5 3.5V7.5H19.5" stroke-linecap="square" stroke="currentColor"/><path d="M12.5 10.5V16.5M15.5 13.5L12.5 16.5L9.5 13.5" stroke-linecap="square" stroke="currentColor"/></svg><span>Скачати PDF-звіт Skin<em>(ID)</em></span></a></li>
@@ -1221,13 +1220,17 @@
       <main class="acc-main">
         <section class="acc-section acc-section--certs" aria-labelledby="acc-certs">
           <div class="acc-heading"><h2 class="acc-heading__label" id="acc-certs"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M8.20996 3.18832C8.48048 3.1108 8.7543 3.10567 9.01172 3.16C8.75097 3.49954 8.56484 3.90454 8.48535 4.35532L6.89355 13.3827C6.69159 14.5283 7.23164 15.631 8.16699 16.2039L6.04785 16.8123C5.16304 17.066 4.24004 16.5536 3.98633 15.6688L1.45996 6.85727C1.20641 5.97253 1.7178 5.04944 2.60254 4.79575L8.20996 3.18832Z" fill="#1B1B1B"/><rect x="9.8418" y="2.90192" width="9.16667" height="12.5" rx="1.66667" transform="rotate(10 9.8418 2.90192)" fill="url(#acc-g1)"/><defs><linearGradient id="acc-g1" x1="14.43" y1="-3.16" x2="14.43" y2="15.4" gradientUnits="userSpaceOnUse"><stop stop-color="#1B1B1B"/><stop offset="1" stop-color="#1B1B1B" stop-opacity="0.4"/></linearGradient></defs></svg>Сертифікати</h2></div>
+          <div class="acc-renew">
+            <p class="acc-renew__text">Активних сертифікатів немає — усі вже використані або прострочені.</p>
+            <a class="acc-btn acc-btn--primary" href="https://skintet.com/">Обрати сертифікат</a>
+          </div>
           <div class="acc-list">
-            <article class="acc-cert">
+            <article class="acc-cert is-live">
               <div class="acc-cert__pocket">
                 <span class="acc-cert__shadow" aria-hidden="true"></span>
                 <img class="acc-cert__thumb" src="assets/prototype/account/thumb-5000.webp" alt="Сертифікат на 5 000 ₴" width="160" height="100">
                 <span class="acc-cert__slot" aria-hidden="true"></span>
-                <span class="acc-badge acc-badge--success">Не використаний</span>
+                <span class="acc-badge acc-badge--success">Невикористаний</span>
               </div>
               <div class="acc-cert__data">
                 <p class="acc-code">7KQ4-M2XP-9R3D</p>
@@ -1235,19 +1238,16 @@
                   <button type="button" class="acc-btn" data-copy="7KQ4-M2XP-9R3D"><svg class="acc-ico-copy" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M12.9167 7.08341V2.91675H2.91666V12.9167H7.08333" stroke-width="0.833333" stroke-linecap="square" stroke="currentColor"/><path d="M7.08333 7.08325H17.0833V17.0833H7.08333V7.08325Z" stroke-width="0.833333" stroke-linecap="square" stroke="currentColor"/></svg><svg class="acc-ico-check" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M12.5 7.91675L8.75002 12.5001L7.08335 10.8334M17.7084 10.0001C17.7084 14.2572 14.2572 17.7084 10 17.7084C5.74283 17.7084 2.29169 14.2572 2.29169 10.0001C2.29169 5.74289 5.74283 2.29175 10 2.29175C14.2572 2.29175 17.7084 5.74289 17.7084 10.0001Z" stroke-width="0.833333" stroke-linecap="square" stroke="currentColor"/></svg><span class="acc-copy-label">Скопіювати</span></button>
                   <a href="#" class="acc-btn" data-pdf><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M10.3334 2.33334H3.66675V13.6667H13.0001V5.00001L10.3334 2.33334Z" stroke-width="0.666667" stroke-linecap="square" stroke="currentColor"/><path d="M10.3333 2.33334V5.00001H12.9999" stroke-width="0.666667" stroke-linecap="square" stroke="currentColor"/><path d="M8.33325 7V11M10.3333 9L8.33325 11L6.33325 9" stroke-width="0.666667" stroke-linecap="square" stroke="currentColor"/></svg>Завантажити PDF</a>
                 </div>
-                <dl class="acc-table">
-                  <div><dt>Номінал</dt><dd>5 000 ₴</dd></div>
-                  <div><dt>Дійсний до</dt><dd>29 листопада 2027</dd><dd>залишилось 358 днів</dd></div>
-                </dl>
+                <p class="acc-cert__meta">Дійсний до 29 листопада 2027, залишилось 358 днів</p>
               </div>
             </article>
-            <span class="acc-zigzag" aria-hidden="true"></span>
-            <article class="acc-cert">
+            <span class="acc-zigzag is-live" aria-hidden="true"></span>
+            <article class="acc-cert is-live">
               <div class="acc-cert__pocket">
                 <span class="acc-cert__shadow" aria-hidden="true"></span>
                 <img class="acc-cert__thumb" src="assets/prototype/account/thumb-1500.webp" alt="Сертифікат на 1 500 ₴" width="160" height="100">
                 <span class="acc-cert__slot" aria-hidden="true"></span>
-                <span class="acc-badge acc-badge--success">Не використаний</span>
+                <span class="acc-badge acc-badge--warning">Спливає через 10 днів</span>
               </div>
               <div class="acc-cert__data">
                 <p class="acc-code">H3VN-8QWE-T5ZL</p>
@@ -1255,13 +1255,10 @@
                   <button type="button" class="acc-btn" data-copy="H3VN-8QWE-T5ZL"><svg class="acc-ico-copy" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M12.9167 7.08341V2.91675H2.91666V12.9167H7.08333" stroke-width="0.833333" stroke-linecap="square" stroke="currentColor"/><path d="M7.08333 7.08325H17.0833V17.0833H7.08333V7.08325Z" stroke-width="0.833333" stroke-linecap="square" stroke="currentColor"/></svg><svg class="acc-ico-check" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M12.5 7.91675L8.75002 12.5001L7.08335 10.8334M17.7084 10.0001C17.7084 14.2572 14.2572 17.7084 10 17.7084C5.74283 17.7084 2.29169 14.2572 2.29169 10.0001C2.29169 5.74289 5.74283 2.29175 10 2.29175C14.2572 2.29175 17.7084 5.74289 17.7084 10.0001Z" stroke-width="0.833333" stroke-linecap="square" stroke="currentColor"/></svg><span class="acc-copy-label">Скопіювати</span></button>
                   <a href="#" class="acc-btn" data-pdf><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M10.3334 2.33334H3.66675V13.6667H13.0001V5.00001L10.3334 2.33334Z" stroke-width="0.666667" stroke-linecap="square" stroke="currentColor"/><path d="M10.3333 2.33334V5.00001H12.9999" stroke-width="0.666667" stroke-linecap="square" stroke="currentColor"/><path d="M8.33325 7V11M10.3333 9L8.33325 11L6.33325 9" stroke-width="0.666667" stroke-linecap="square" stroke="currentColor"/></svg>Завантажити PDF</a>
                 </div>
-                <dl class="acc-table">
-                  <div><dt>Номінал</dt><dd>1 500 ₴</dd></div>
-                  <div><dt>Дійсний до</dt><dd>14 лютого 2027</dd><dd>залишилось 70 днів</dd></div>
-                </dl>
+                <p class="acc-cert__meta">Дійсний до 18 грудня 2026, залишилось 10 днів</p>
               </div>
             </article>
-            <span class="acc-zigzag" aria-hidden="true"></span>
+            <span class="acc-zigzag is-live" aria-hidden="true"></span>
             <article class="acc-cert is-off">
               <div class="acc-cert__pocket">
                 <span class="acc-cert__shadow" aria-hidden="true"></span>
@@ -1274,10 +1271,7 @@
                 <div class="acc-cert__actions">
                   <a href="#" class="acc-btn" data-pdf><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M10.3334 2.33334H3.66675V13.6667H13.0001V5.00001L10.3334 2.33334Z" stroke-width="0.666667" stroke-linecap="square" stroke="currentColor"/><path d="M10.3333 2.33334V5.00001H12.9999" stroke-width="0.666667" stroke-linecap="square" stroke="currentColor"/><path d="M8.33325 7V11M10.3333 9L8.33325 11L6.33325 9" stroke-width="0.666667" stroke-linecap="square" stroke="currentColor"/></svg>Завантажити PDF</a>
                 </div>
-                <dl class="acc-table">
-                  <div><dt>Номінал</dt><dd>3 000 ₴</dd></div>
-                  <div><dt>Використано</dt><dd>3 жовтня 2026</dd></div>
-                </dl>
+                <p class="acc-cert__meta">Використано 3 жовтня 2026</p>
               </div>
             </article>
             <span class="acc-zigzag" aria-hidden="true"></span>
@@ -1290,13 +1284,7 @@
               </div>
               <div class="acc-cert__data">
                 <p class="acc-code">M4TR-6YJC-2WQN</p>
-                <div class="acc-cert__actions">
-                  <a href="#" class="acc-btn" data-pdf><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M10.3334 2.33334H3.66675V13.6667H13.0001V5.00001L10.3334 2.33334Z" stroke-width="0.666667" stroke-linecap="square" stroke="currentColor"/><path d="M10.3333 2.33334V5.00001H12.9999" stroke-width="0.666667" stroke-linecap="square" stroke="currentColor"/><path d="M8.33325 7V11M10.3333 9L8.33325 11L6.33325 9" stroke-width="0.666667" stroke-linecap="square" stroke="currentColor"/></svg>Завантажити PDF</a>
-                </div>
-                <dl class="acc-table">
-                  <div><dt>Номінал</dt><dd>2 000 ₴</dd></div>
-                  <div><dt>Діяв до</dt><dd>1 листопада 2026</dd><dd>минуло 35 днів</dd></div>
-                </dl>
+                <p class="acc-cert__meta">Діяв до 1 листопада 2026</p>
               </div>
             </article>
           </div>
@@ -1304,7 +1292,7 @@
             <svg width="48" height="48" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M8.20996 3.18832C8.48048 3.1108 8.7543 3.10567 9.01172 3.16C8.75097 3.49954 8.56484 3.90454 8.48535 4.35532L6.89355 13.3827C6.69159 14.5283 7.23164 15.631 8.16699 16.2039L6.04785 16.8123C5.16304 17.066 4.24004 16.5536 3.98633 15.6688L1.45996 6.85727C1.20641 5.97253 1.7178 5.04944 2.60254 4.79575L8.20996 3.18832Z" fill="#1B1B1B"/><rect x="9.8418" y="2.90192" width="9.16667" height="12.5" rx="1.66667" transform="rotate(10 9.8418 2.90192)" fill="url(#acc-g2)"/><defs><linearGradient id="acc-g2" x1="14.43" y1="-3.16" x2="14.43" y2="15.4" gradientUnits="userSpaceOnUse"><stop stop-color="#1B1B1B"/><stop offset="1" stop-color="#1B1B1B" stop-opacity="0.4"/></linearGradient></defs></svg>
             <div class="acc-empty__text">
               <h3 class="acc-empty__title">Сертифікатів поки немає</h3>
-              <p class="acc-empty__body">Сертифікат Skin(tet) — подарунок, який точно підійде: його можна витратити на будь-які засоби.</p>
+              <p class="acc-empty__body">Сертифікат Skin(tet) — подарунок, який точно підійде: його можна витратити на будь-які засоби, навіть акційні, і поєднати з промокодом.</p>
             </div>
             <a class="acc-btn acc-btn--primary" href="https://skintet.com/">Обрати сертифікат</a>
           </div>
@@ -1317,17 +1305,21 @@
               <div class="acc-ticket__base">
                 <p class="acc-code">WV2BMkeAzdEfLrUAXG42Hi</p>
                 <p class="acc-ticket__desc">Знижка 10% на перше замовлення</p>
-                <span class="acc-badge acc-badge--success">Не використаний</span>
+                <div class="acc-ticket__actions">
+                  <button type="button" class="acc-btn" data-copy="WV2BMkeAzdEfLrUAXG42Hi"><svg class="acc-ico-copy" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M12.9167 7.08341V2.91675H2.91666V12.9167H7.08333" stroke-width="0.833333" stroke-linecap="square" stroke="currentColor"/><path d="M7.08333 7.08325H17.0833V17.0833H7.08333V7.08325Z" stroke-width="0.833333" stroke-linecap="square" stroke="currentColor"/></svg><svg class="acc-ico-check" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M12.5 7.91675L8.75002 12.5001L7.08335 10.8334M17.7084 10.0001C17.7084 14.2572 14.2572 17.7084 10 17.7084C5.74283 17.7084 2.29169 14.2572 2.29169 10.0001C2.29169 5.74289 5.74283 2.29175 10 2.29175C14.2572 2.29175 17.7084 5.74289 17.7084 10.0001Z" stroke-width="0.833333" stroke-linecap="square" stroke="currentColor"/></svg><span class="acc-copy-label">Скопіювати</span></button>
+                  <span class="acc-badge acc-badge--success">Невикористаний</span>
+                </div>
               </div>
-              <button type="button" class="acc-stub" data-copy="WV2BMkeAzdEfLrUAXG42Hi" aria-label="Скопіювати промокод WV2BMkeAzdEfLrUAXG42Hi"><svg class="acc-ico-copy" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M12.9167 7.08341V2.91675H2.91666V12.9167H7.08333" stroke-width="0.833333" stroke-linecap="square" stroke="currentColor"/><path d="M7.08333 7.08325H17.0833V17.0833H7.08333V7.08325Z" stroke-width="0.833333" stroke-linecap="square" stroke="currentColor"/></svg><svg class="acc-ico-check" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M12.5 7.91675L8.75002 12.5001L7.08335 10.8334M17.7084 10.0001C17.7084 14.2572 14.2572 17.7084 10 17.7084C5.74283 17.7084 2.29169 14.2572 2.29169 10.0001C2.29169 5.74289 5.74283 2.29175 10 2.29175C14.2572 2.29175 17.7084 5.74289 17.7084 10.0001Z" stroke-width="0.833333" stroke-linecap="square" stroke="currentColor"/></svg><span class="acc-copy-label">Скопіювати</span></button>
             </article>
             <article class="acc-ticket">
               <div class="acc-ticket__base">
                 <p class="acc-code">SKIN-WINTER15</p>
                 <p class="acc-ticket__desc">−15% на зимовий догляд<span class="sep">·</span>до 31 грудня, ще 25 днів</p>
-                <span class="acc-badge acc-badge--success">Не використаний</span>
+                <div class="acc-ticket__actions">
+                  <button type="button" class="acc-btn" data-copy="SKIN-WINTER15"><svg class="acc-ico-copy" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M12.9167 7.08341V2.91675H2.91666V12.9167H7.08333" stroke-width="0.833333" stroke-linecap="square" stroke="currentColor"/><path d="M7.08333 7.08325H17.0833V17.0833H7.08333V7.08325Z" stroke-width="0.833333" stroke-linecap="square" stroke="currentColor"/></svg><svg class="acc-ico-check" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M12.5 7.91675L8.75002 12.5001L7.08335 10.8334M17.7084 10.0001C17.7084 14.2572 14.2572 17.7084 10 17.7084C5.74283 17.7084 2.29169 14.2572 2.29169 10.0001C2.29169 5.74289 5.74283 2.29175 10 2.29175C14.2572 2.29175 17.7084 5.74289 17.7084 10.0001Z" stroke-width="0.833333" stroke-linecap="square" stroke="currentColor"/></svg><span class="acc-copy-label">Скопіювати</span></button>
+                  <span class="acc-badge acc-badge--success">Невикористаний</span>
+                </div>
               </div>
-              <button type="button" class="acc-stub" data-copy="SKIN-WINTER15" aria-label="Скопіювати промокод SKIN-WINTER15"><svg class="acc-ico-copy" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M12.9167 7.08341V2.91675H2.91666V12.9167H7.08333" stroke-width="0.833333" stroke-linecap="square" stroke="currentColor"/><path d="M7.08333 7.08325H17.0833V17.0833H7.08333V7.08325Z" stroke-width="0.833333" stroke-linecap="square" stroke="currentColor"/></svg><svg class="acc-ico-check" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M12.5 7.91675L8.75002 12.5001L7.08335 10.8334M17.7084 10.0001C17.7084 14.2572 14.2572 17.7084 10 17.7084C5.74283 17.7084 2.29169 14.2572 2.29169 10.0001C2.29169 5.74289 5.74283 2.29175 10 2.29175C14.2572 2.29175 17.7084 5.74289 17.7084 10.0001Z" stroke-width="0.833333" stroke-linecap="square" stroke="currentColor"/></svg><span class="acc-copy-label">Скопіювати</span></button>
             </article>
             <article class="acc-ticket is-off">
               <div class="acc-ticket__base">
@@ -1335,7 +1327,6 @@
                 <p class="acc-ticket__desc">−200 ₴ до дня народження</p>
                 <span class="acc-badge acc-badge--default">Використаний</span>
               </div>
-              <button type="button" class="acc-stub" disabled><svg class="acc-ico-copy" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M12.9167 7.08341V2.91675H2.91666V12.9167H7.08333" stroke-width="0.833333" stroke-linecap="square" stroke="currentColor"/><path d="M7.08333 7.08325H17.0833V17.0833H7.08333V7.08325Z" stroke-width="0.833333" stroke-linecap="square" stroke="currentColor"/></svg><span>Скопіювати</span></button>
             </article>
             <article class="acc-ticket is-off">
               <div class="acc-ticket__base">
@@ -1343,7 +1334,6 @@
                 <p class="acc-ticket__desc">−20% на сироватки<span class="sep">·</span>діяв до 30 листопада</p>
                 <span class="acc-badge acc-badge--warning">Прострочений</span>
               </div>
-              <button type="button" class="acc-stub" disabled><svg class="acc-ico-copy" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M12.9167 7.08341V2.91675H2.91666V12.9167H7.08333" stroke-width="0.833333" stroke-linecap="square" stroke="currentColor"/><path d="M7.08333 7.08325H17.0833V17.0833H7.08333V7.08325Z" stroke-width="0.833333" stroke-linecap="square" stroke="currentColor"/></svg><span>Скопіювати</span></button>
             </article>
           </div>
           <div class="acc-empty">
@@ -1372,9 +1362,11 @@
           <h2>Як використовувати промокоди та&nbsp;сертифікати</h2>
           <ul>
             <li><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5.19998 7.33334H14.8C15.5466 7.33334 16.1733 7.89334 16.2533 8.64001L17.1466 16.7067C17.24 17.5733 16.56 18.3333 15.6933 18.3333H4.30664C3.43997 18.3333 2.75998 17.5733 2.85331 16.7067L3.74664 8.64001C3.82664 7.89334 4.45331 7.33334 5.19998 7.33334Z" fill="url(#acc-g6)"/><path opacity="0.4" d="M6 6.33334V5.33334C6 3.12001 7.78667 1.33334 10 1.33334C12.2133 1.33334 14 3.12001 14 5.33334V6.33334H12.3333V5.33334C12.3333 4.04001 11.2933 3.00001 10 3.00001C8.70667 3.00001 7.66667 4.04001 7.66667 5.33334V6.33334H6Z" fill="#1B1B1B"/><defs><linearGradient id="acc-g6" x1="10" y1="2" x2="10" y2="18.3333" gradientUnits="userSpaceOnUse"><stop stop-color="#1B1B1B"/><stop offset="1" stop-color="#1B1B1B" stop-opacity="0.4"/></linearGradient></defs></svg><span>Використовуй тільки під час оформлення замовлення</span></li>
-            <li><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5.58341 3.75H7.91675V16.25H5.58341V6.75L2.91675 8.25V5.75L5.58341 3.75Z" fill="url(#acc-g7)"/><path opacity="0.4" d="M14.5706 9.43182C14.961 9.04135 15.5941 9.04144 15.9846 9.43182C16.3751 9.82235 16.3751 10.4554 15.9846 10.8459L14.7473 12.0832L15.9846 13.3205C16.3751 13.711 16.3751 14.344 15.9846 14.7346C15.5941 15.1251 14.9611 15.1251 14.5706 14.7346L13.3333 13.4973L12.0959 14.7346C11.7054 15.1251 11.0724 15.1251 10.6819 14.7346C10.2915 14.344 10.2914 13.711 10.6819 13.3205L11.9192 12.0832L10.6819 10.8459C10.2914 10.4554 10.2914 9.82235 10.6819 9.43182C11.0724 9.0413 11.7054 9.0413 12.0959 9.43182L13.3333 10.6691L14.5706 9.43182Z" fill="#1B1B1B"/><defs><linearGradient id="acc-g7" x1="5.42" y1="-2.31" x2="5.42" y2="16.25" gradientUnits="userSpaceOnUse"><stop stop-color="#1B1B1B"/><stop offset="1" stop-color="#1B1B1B" stop-opacity="0.4"/></linearGradient></defs></svg><span>Можна використати лише один раз, сертифікат чи промокод вважається використаним</span></li>
-            <li><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M10 2.33331C12.8 5.46665 16 8.26665 16 12.3333C16 15.6533 13.32 18.3333 10 18.3333C6.68 18.3333 4 15.6533 4 12.3333C4 10.1333 5.2 8.53331 6.53333 7.19998C6.66667 8.93331 7.46667 10.1333 8.53333 10.5333C8.13333 7.46665 8.8 4.66665 10 2.33331Z" fill="url(#acc-g8)"/><path opacity="0.4" d="M14.6667 2.33331H16.0001V3.66665H14.6667V2.33331Z" fill="#1B1B1B"/><path opacity="0.4" d="M16.6667 5H17.6667V6H16.6667V5Z" fill="#1B1B1B"/><defs><linearGradient id="acc-g8" x1="10" y1="2" x2="10" y2="18.3333" gradientUnits="userSpaceOnUse"><stop stop-color="#1B1B1B"/><stop offset="1" stop-color="#1B1B1B" stop-opacity="0.4"/></linearGradient></defs></svg><span>Деякі промокоди мають обмежений термін дії і можуть стати недійсними</span></li>
-            <li><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5.66659 3.33331C6.95992 3.33331 7.99992 4.37331 7.99992 5.66665C7.99992 6.95998 6.95992 7.99998 5.66659 7.99998C4.37325 7.99998 3.33325 6.95998 3.33325 5.66665C3.33325 4.37331 4.37325 3.33331 5.66659 3.33331ZM14.3333 12C15.6266 12 16.6666 13.04 16.6666 14.3333C16.6666 15.6266 15.6266 16.6666 14.3333 16.6666C13.0399 16.6666 11.9999 15.6266 11.9999 14.3333C11.9999 13.04 13.0399 12 14.3333 12Z" fill="url(#acc-g9)"/><path opacity="0.4" d="M13.8666 3H16.6666L6.13325 17H3.33325L13.8666 3Z" fill="#1B1B1B"/><defs><linearGradient id="acc-g9" x1="10" y1="2" x2="10" y2="18.3333" gradientUnits="userSpaceOnUse"><stop stop-color="#1B1B1B"/><stop offset="1" stop-color="#1B1B1B" stop-opacity="0.4"/></linearGradient></defs></svg><span>Не можна комбінувати з іншими акціями чи промокодами</span></li>
+            <li><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5.58341 3.75H7.91675V16.25H5.58341V6.75L2.91675 8.25V5.75L5.58341 3.75Z" fill="url(#acc-g7)"/><path opacity="0.4" d="M14.5706 9.43182C14.961 9.04135 15.5941 9.04144 15.9846 9.43182C16.3751 9.82235 16.3751 10.4554 15.9846 10.8459L14.7473 12.0832L15.9846 13.3205C16.3751 13.711 16.3751 14.344 15.9846 14.7346C15.5941 15.1251 14.9611 15.1251 14.5706 14.7346L13.3333 13.4973L12.0959 14.7346C11.7054 15.1251 11.0724 15.1251 10.6819 14.7346C10.2915 14.344 10.2914 13.711 10.6819 13.3205L11.9192 12.0832L10.6819 10.8459C10.2914 10.4554 10.2914 9.82235 10.6819 9.43182C11.0724 9.0413 11.7054 9.0413 12.0959 9.43182L13.3333 10.6691L14.5706 9.43182Z" fill="#1B1B1B"/><defs><linearGradient id="acc-g7" x1="5.42" y1="-2.31" x2="5.42" y2="16.25" gradientUnits="userSpaceOnUse"><stop stop-color="#1B1B1B"/><stop offset="1" stop-color="#1B1B1B" stop-opacity="0.4"/></linearGradient></defs></svg><span>Кожен код можна використати лише один раз</span></li>
+            <li><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><rect x="2" y="5" width="16" height="10" rx="2" fill="url(#acc-g10)"/><defs><linearGradient id="acc-g10" x1="10" y1="5" x2="10" y2="15" gradientUnits="userSpaceOnUse"><stop stop-color="#1B1B1B"/><stop offset="1" stop-color="#1B1B1B" stop-opacity="0.4"/></linearGradient></defs></svg><span>Сертифікат діє одразу на всю суму. Якщо замовлення дешевше за номінал, різниця не зберігається</span></li>
+            <li><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M10 2.33331C12.8 5.46665 16 8.26665 16 12.3333C16 15.6533 13.32 18.3333 10 18.3333C6.68 18.3333 4 15.6533 4 12.3333C4 10.1333 5.2 8.53331 6.53333 7.19998C6.66667 8.93331 7.46667 10.1333 8.53333 10.5333C8.13333 7.46665 8.8 4.66665 10 2.33331Z" fill="url(#acc-g8)"/><path opacity="0.4" d="M14.6667 2.33331H16.0001V3.66665H14.6667V2.33331Z" fill="#1B1B1B"/><path opacity="0.4" d="M16.6667 5H17.6667V6H16.6667V5Z" fill="#1B1B1B"/><defs><linearGradient id="acc-g8" x1="10" y1="2" x2="10" y2="18.3333" gradientUnits="userSpaceOnUse"><stop stop-color="#1B1B1B"/><stop offset="1" stop-color="#1B1B1B" stop-opacity="0.4"/></linearGradient></defs></svg><span>Сертифікати й деякі промокоди мають обмежений термін дії і після нього стають недійсними</span></li>
+            <li><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5.66659 3.33331C6.95992 3.33331 7.99992 4.37331 7.99992 5.66665C7.99992 6.95998 6.95992 7.99998 5.66659 7.99998C4.37325 7.99998 3.33325 6.95998 3.33325 5.66665C3.33325 4.37331 4.37325 3.33331 5.66659 3.33331ZM14.3333 12C15.6266 12 16.6666 13.04 16.6666 14.3333C16.6666 15.6266 15.6266 16.6666 14.3333 16.6666C13.0399 16.6666 11.9999 15.6266 11.9999 14.3333C11.9999 13.04 13.0399 12 14.3333 12Z" fill="url(#acc-g9)"/><path opacity="0.4" d="M13.8666 3H16.6666L6.13325 17H3.33325L13.8666 3Z" fill="#1B1B1B"/><defs><linearGradient id="acc-g9" x1="10" y1="2" x2="10" y2="18.3333" gradientUnits="userSpaceOnUse"><stop stop-color="#1B1B1B"/><stop offset="1" stop-color="#1B1B1B" stop-opacity="0.4"/></linearGradient></defs></svg><span>Промокод не можна поєднувати з іншими акціями чи промокодами</span></li>
+            <li><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><rect x="2.5" y="3" width="9" height="9" rx="2" fill="#1B1B1B" opacity="0.4"/><rect x="8.5" y="8" width="9" height="9" rx="2" fill="url(#acc-g11)"/><defs><linearGradient id="acc-g11" x1="13" y1="8" x2="13" y2="17" gradientUnits="userSpaceOnUse"><stop stop-color="#1B1B1B"/><stop offset="1" stop-color="#1B1B1B" stop-opacity="0.4"/></linearGradient></defs></svg><span>Сертифікат можна поєднувати з промокодом і використовувати на акційні товари</span></li>
           </ul>
         </div>
       </aside>
@@ -1921,32 +1913,6 @@
     body.active .fabs{display:none}
     body:has(.fabs__chat) .KeyCRM-toggleButtonContainer{display:none!important}
   </style>
-  <!-- Prototype: the routine's purchase sticks to the bottom of the screen like the product page's, once the card
-       is scrolled past; hidden while the card is on screen and when nothing is missing (2026-11-17.js) -->
-  <div class="routine-bar" aria-hidden="true" inert>
-    <div class="routine-bar__inner">
-      <div class="routine-bar__set">
-        <ul class="routine-bar__images" aria-hidden="true">
-          <li><img alt="" width="40" height="40" src="media/image/79/5d/x861cd8502243a92be3113e17b93e.webp.pagespeed.ic.n64-fw0BI6.webp"></li>
-          <li><img alt="" width="40" height="40" src="media/image/64/20/xb80d84d6b2acd6552efcf3c045e3.webp.pagespeed.ic.4muCkr3c5y.webp"></li>
-        </ul>
-        <div class="routine-bar__info">
-          <span class="routine-bar__name">До повної рутини</span>
-          <span class="routine-bar__count">2 засоби</span>
-        </div>
-      </div>
-      <div class="routine-bar__price">
-        <span class="routine-bar__new">5&nbsp;865&nbsp;₴</span>
-        <span class="routine-bar__price-sub">
-          <span class="routine-bar__old">6&nbsp;900&nbsp;₴</span>
-          <span class="routine-bar__discount">−15%</span>
-        </span>
-      </div>
-      <button type="button" class="btn btn-add routine-bar__btn" data-routine-bar-add>
-        <span class="routine-bar__long">Купити</span><span class="routine-bar__short">Купити · 5&nbsp;865&nbsp;₴</span>
-      </button>
-    </div>
-  </div>
   <div class="fabs">
               <a class="fabs__btn fabs__chat" href="https://t.me/+380671327262" target="_blank" rel="noopener" aria-label="Написати нам">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5c0 4.4-3.8 8-8.5 8-1.3 0-2.5-.3-3.6-.8L3.5 20l1.3-3.9a7.6 7.6 0 0 1-1.3-4.6c0-4.4 3.8-8 8.5-8s8.5 3.6 8.5 8Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="2.2"/></svg>
