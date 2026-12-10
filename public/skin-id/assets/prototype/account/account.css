@@ -222,6 +222,9 @@
 .acc-cert__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: -4px; }
 .acc-cert__meta { margin: 0; font-size: 14px; line-height: 20px; color: var(--fg-muted); }
 .acc-cert.is-off .acc-code, .acc-cert.is-off .acc-cert__meta { color: var(--fg-subtle); }
+/* a certificate sent on a later date: to whom, under a thin rule (as the old table rows), 8px from the date */
+.acc-cert__send { margin: -8px 0 0; padding-top: 8px; border-top: 1px solid var(--border-subtle); font-size: 14px; line-height: 20px; color: var(--fg-muted); }
+.acc-cert__email { color: var(--fg-default); overflow-wrap: anywhere; }
 
 /* ── Promo code: one card, «Скопіювати» inside it (the same button as on a certificate).
    Used and expired cards have no copy button. The old perforated stub is gone. */
@@ -411,7 +414,13 @@
 @media (max-width: 599px) {
   /* same order as desktop: a small pocket, then the text. The full-width card was the whole screen tall.
      0.8 keeps the pocket's proportions and leaves the column wide enough for «Завантажити PDF» */
-  .acc-cert { flex-direction: row-reverse; gap: 16px; align-items: flex-start; }
+  /* the code and the buttons beside the pocket; the date and the «буде надіслано» line under both, full width */
+  .acc-cert { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; }
+  .acc-cert__pocket { grid-column: 2; grid-row: 1 / span 2; }
+  .acc-cert__data { display: contents; }
+  .acc-cert__data > * { grid-column: 1; padding-left: 4px; }
+  .acc-cert__actions { margin-left: 0; padding-left: 0; }
+  .acc-cert__data > .acc-cert__meta, .acc-cert__data > .acc-cert__send { grid-column: 1 / -1; }
   .acc-cert__pocket { --u: 0.8px; }
   .acc-zigzag { margin: 32px 0; }
   .acc { overflow-x: clip; }
